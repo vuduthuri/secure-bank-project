@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Secure Bank Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- 👤 PROFILE HEADER -->
+  <div class="profile-bar">
+    <div class="profile-left">
+      <div class="avatar">👤</div>
+      <div>
+        <h4 id="userEmail">User</h4>
+        <small>Welcome back</small>
+      </div>
+    </div>
+
+    <button class="profile-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <!-- 💳 BALANCE CARD -->
+  <div class="gpay-card">
+    <h4>Available Balance</h4>
+    <h2 id="balance"></h2>
+    <p>**** **** **** 1234</p>
+  </div>
+
+  <!-- ⚡ ONLY ADD BUTTON -->
+  <div class="actions">
+    <div class="action" onclick="toggleAddMoney()">
+      ➕
+      <p>Add</p>
+    </div>
+  </div>
+
+  <div id="addMoneyForm" class="add-popup" style="display:none;">
+  <div class="add-box">
+    <h3>💰 Add Money</h3>
+
+    <!-- Quick buttons -->
+    <div class="quick-buttons">
+      <button onclick="setAmount(100)">₹100</button>
+      <button onclick="setAmount(500)">₹500</button>
+      <button onclick="setAmount(1000)">₹1000</button>
+    </div>
+
+    <!-- Input -->
+    <input id="addAmount" placeholder="Enter amount">
+
+    <!-- Action -->
+    <button onclick="addMoney()" class="add-btn">Add Money</button>
+
+    <button onclick="closeAddMoney()" class="close-btn">✖</button>
+  </div>
+</div>
+  <!-- 💸 TRANSFER -->
+  <div class="card">
+    <h3>Send Money</h3>
+    <input id="to" placeholder="Receiver Email">
+    <input id="amount" placeholder="Amount">
+    <button onclick="transfer()">Send</button>
+  </div>
+
+  <!-- 📜 TRANSACTIONS -->
+  <div class="card transaction-card">
+    <h3>Recent Transactions</h3>
+    <ul id="transactions"></ul>
+  </div>
+
+</div>
+
+<!-- ⬇⬆ Scroll Buttons -->
+<button id="scrollDownBtn" onclick="scrollToTransactions()">⬇</button>
+<button id="scrollUpBtn" onclick="scrollToTop()">⬆</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>
